@@ -1,0 +1,92 @@
+<!-- Working sample dashboard for the simple-output-format skill. Figures are made up. Copy the script, change the data. -->
+<style>
+.cd{background:var(--surface-2);border:0.5px solid var(--border);border-radius:12px;padding:14px 16px;margin:0 0 12px}
+.cd h3{margin:0 0 4px;font-size:15px;font-weight:500}
+.sub{font-size:12.5px;color:var(--text-secondary)}
+.s{border-radius:var(--radius);padding:9px 13px;margin:7px 0;font-size:14px;line-height:1.8;color:var(--text-primary)}
+.s b{font-weight:500;display:flex;align-items:center;gap:6px;font-size:13px;margin-bottom:2px}
+.s b i{font-size:16px}
+.p{background:var(--bg-danger)}.p b,.p .u{color:var(--text-danger)}
+.f{background:var(--bg-success)}.f b,.f .u{color:var(--text-success)}
+.d{background:var(--bg-accent)}.d b,.d .u{color:var(--text-accent)}
+.u{font-weight:500;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px}
+.ch{display:inline-block;font-size:12px;padding:3px 10px;border-radius:var(--radius);margin:0 6px 6px 0}
+.ok{background:var(--bg-success);color:var(--text-success)}.wn{background:var(--bg-warning);color:var(--text-warning)}.bd{background:var(--bg-danger);color:var(--text-danger)}.bl{background:var(--bg-accent);color:var(--text-accent)}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:0 0 12px}
+.k{background:var(--bg-neutral);border-radius:var(--radius);padding:12px 14px}
+.k .l{font-size:12.5px;color:var(--text-secondary)}
+.k .v{font-size:24px;font-weight:500;font-variant-numeric:tabular-nums;margin:2px 0}
+.k .dl{font-size:12.5px;font-variant-numeric:tabular-nums}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.lg{display:flex;flex-wrap:wrap;gap:14px;margin:8px 0;font-size:12px;color:var(--text-secondary)}
+.lg span{display:flex;align-items:center;gap:5px}
+.lg i{width:10px;height:10px;border-radius:2px;display:inline-block}
+.mt{height:10px;border-radius:5px;overflow:hidden;margin:10px 0 4px}
+.mt i{display:block;height:100%;border-radius:5px}
+.bt{margin:6px 6px 0 0;font-size:13px}
+</style>
+<h2 class="sr-only">One line saying what the dashboard shows and for which period.</h2>
+<div><span class="ch bl">November</span><span class="ch ok">Income up 9%</span><span class="ch bd">Costs up 21%</span><span class="ch wn">Sample data</span><span class="ch bl">1 decision</span></div>
+
+<div class="kp">
+<div class="k"><div class="l">Income</div><div class="v">₹4.36 L</div><div class="dl" style="color:var(--text-success)">▲ 9% on October</div></div>
+<div class="k"><div class="l">Costs</div><div class="v">₹1.80 L</div><div class="dl" style="color:var(--text-danger)">▲ 21% on October</div></div>
+<div class="k"><div class="l">Left over</div><div class="v">₹2.56 L</div><div class="dl" style="color:var(--text-success)">▲ 2%</div></div>
+<div class="k"><div class="l">Paying families</div><div class="v">451</div><div class="dl" style="color:var(--text-success)">▲ 38 this month</div></div>
+</div>
+
+<div class="cd"><h3>Income and costs, six months</h3><div class="sub">₹ thousand a month</div>
+<div class="lg"><span><i id="l1"></i>Income · 436</span><span><i id="l2"></i>Costs (dotted) · 180</span></div>
+<div style="position:relative;width:100%;height:230px"><canvas id="c1" role="img" aria-label="Line chart of income and costs from July to December in thousand rupees">Income rose from 250 to 436; costs rose from 110 to 180.</canvas></div>
+</div>
+
+<div class="g2">
+<div class="cd"><h3>Costs by kind</h3><div class="sub">₹ thousand a month, stacked</div>
+<div class="lg"><span><i id="l3"></i>AI models</span><span><i id="l4"></i>Voice</span><span><i id="l5"></i>Ads</span></div>
+<div style="position:relative;width:100%;height:230px"><canvas id="c2" role="img" aria-label="Stacked column chart of costs by kind, July to December">AI models grew from 50 to 128; voice 20 to 28; ads fell from 40 to 24.</canvas></div>
+</div>
+<div class="cd"><h3>Difference from plan</h3><div class="sub">Effect on what is left, ₹ thousand</div>
+<div class="lg"><span><i id="l6"></i>Better than plan</span><span><i id="l7"></i>Worse than plan</span></div>
+<div style="position:relative;width:100%;height:230px"><canvas id="c3" role="img" aria-label="Horizontal bar chart of each line's difference from plan">Income plus 36, ads plus 8, voice minus 4, AI models minus 38.</canvas></div>
+</div>
+</div>
+
+<div class="cd"><h3>Ad budget used</h3>
+<div style="display:flex;align-items:baseline;gap:10px"><span style="font-size:24px;font-weight:500">87%</span><span class="sub">₹52,000 of ₹60,000 · 4 days left in the month</span></div>
+<div class="mt" id="mt"><i id="mf" style="width:87%"></i></div>
+</div>
+
+<div class="cd"><h3>What it means</h3>
+<div class="s p"><b><i class="ti ti-alert-triangle" aria-hidden="true"></i>Watch</b>AI models are <span class="u">42% over plan</span>.</div>
+<div class="s f"><b><i class="ti ti-tool" aria-hidden="true"></i>Good</b>Income beat plan, so <span class="u">what is left still grew</span>.</div>
+<div class="s d"><b><i class="ti ti-help-circle" aria-hidden="true"></i>Decide</b>The one question for the reader.
+<button class="bt" onclick="sendPrompt('Yes')">Yes ↗</button></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+(function(){
+var m=document.documentElement.dataset.mode;
+var dark=m?m==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+var C=dark?{blue:'#338ced',orange:'#e76624',aqua:'#00a888',yellow:'#d28e05',magenta:'#e24d8b',green:'#0aac23',violet:'#9887ef',red:'#eb6263',grid:'#303030',axis:'#474747',surf:'#191919',track:'#0C447C'}
+:{blue:'#257de0',orange:'#f47230',aqua:'#00b894',yellow:'#f2a600',magenta:'#ee7fac',green:'#008a17',violet:'#6a4ce2',red:'#ec4647',grid:'#e7e7e7',axis:'#c2c2c2',surf:'#ffffff',track:'#B5D4F4'};
+var cs=getComputedStyle(document.documentElement);
+var ink=cs.getPropertyValue('--text-secondary').trim()||'#888';
+var s2=cs.getPropertyValue('--surface-2').trim()||C.surf;
+[['l1',C.blue],['l2',C.orange],['l3',C.aqua],['l4',C.yellow],['l5',C.magenta],['l6',C.blue],['l7',C.red]].forEach(function(a){document.getElementById(a[0]).style.background=a[1];});
+document.getElementById('mt').style.background=C.track;document.getElementById('mf').style.background=C.blue;
+var mo=['Jul','Aug','Sep','Oct','Nov','Dec'];
+var tk={color:ink,font:{size:12}};
+var base={responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{mode:'index',intersect:false}},interaction:{mode:'index',intersect:false}};
+new Chart(document.getElementById('c1'),{type:'line',data:{labels:mo,datasets:[
+{label:'Income',data:[250,282,320,372,400,436],borderColor:C.blue,backgroundColor:C.blue,borderWidth:2,pointRadius:0,pointHoverRadius:5,tension:.25},
+{label:'Costs',data:[110,118,131,142,149,180],borderColor:C.orange,backgroundColor:C.orange,borderWidth:2,borderDash:[2,3],pointRadius:0,pointHoverRadius:5,tension:.25}]},
+options:Object.assign({},base,{scales:{x:{grid:{display:false},border:{color:C.axis},ticks:tk},y:{beginAtZero:true,grid:{color:C.grid},border:{display:false},ticks:tk}}})});
+function st(l,d,c){return{label:l,data:d,backgroundColor:c,borderColor:s2,borderWidth:1,maxBarThickness:24};}
+new Chart(document.getElementById('c2'),{type:'bar',data:{labels:mo,datasets:[st('AI models',[50,58,70,82,90,128],C.aqua),st('Voice',[20,20,22,24,24,28],C.yellow),st('Ads',[40,40,39,36,35,24],C.magenta)]},
+options:Object.assign({},base,{scales:{x:{stacked:true,grid:{display:false},border:{color:C.axis},ticks:tk},y:{stacked:true,beginAtZero:true,grid:{color:C.grid},border:{display:false},ticks:tk}}})});
+var dv=[36,8,-4,-38];
+new Chart(document.getElementById('c3'),{type:'bar',data:{labels:['Income','Ads','Voice','AI models'],datasets:[{label:'Difference',data:dv,backgroundColor:dv.map(function(v){return v<0?C.red:C.blue;}),maxBarThickness:22,borderRadius:4}]},
+options:Object.assign({},base,{indexAxis:'y',plugins:{legend:{display:false},tooltip:{callbacks:{label:function(x){var v=x.parsed.x;return (v<0?'-':'+')+'₹'+Math.abs(v)+' thousand';}}}},scales:{x:{grid:{color:C.grid},border:{display:false},ticks:tk},y:{grid:{display:false},border:{color:C.axis},ticks:tk}}})});
+})();
+</script>
