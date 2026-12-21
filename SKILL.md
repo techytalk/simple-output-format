@@ -27,6 +27,11 @@ cards' content again. A "concise" style applies to the words inside the cards, n
 - A concise output style applies to the words inside the cards (a few words per line), never to whether cards are used.
 - A table only when the data really is tabular (numbers per day).
 - Start the widget with a `<h2 class="sr-only">` line saying what it shows.
+- **Reply / Copy on selected text:** every HTML widget ends with the whole of `select-popup.html`
+  (beside this file), pasted unchanged as the last thing. Selecting any words shows two plain icons, no borders inside:
+  Reply puts them in the message box as a quote with "→" on the very next line (no blank line), to type after; Copy copies them
+  as they are. Keep the "→": the app drops empty lines at the end, and refuses text with hidden characters or
+  more than 3 line breaks in a row. A raw `<svg>` drawing cannot carry it.
 
 ## Sections inside a card
 

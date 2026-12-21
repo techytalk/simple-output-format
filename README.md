@@ -48,6 +48,7 @@ tool the skill's rules still help, but the cards cannot be shown.
 - `samples.html`: the CSS and sample HTML for every look.
 - `dashboard.html`: a working dashboard with charts.
 - `diagrams.html`: sample diagrams (a decision, a flow, an architecture).
+- `select-popup.html`: the Reply and Copy icons shown when you select words in a card; every card ends with it.
 
 All names and figures in the samples are made up.
 
