@@ -15,7 +15,8 @@
 - **T5. Security scan:** chips counting high / medium / in our own code; one section per finding: red for high with
   the package, what it allows and the fix; amber for medium.
 - **T6. A test plan** (cases to write or try by hand): a table (this is tabular): #, Do this, Should see, Level as a
-  chip (Unit, Integration, By hand).
+  chip (Unit, Integration, By hand); then Not checked (amber): what the plan leaves out or takes as given, such as code
+  not seen.
 
 ## CSS to add after the core CSS
 
@@ -72,5 +73,6 @@ Names and figures are made up. Copy the classes, change the words.
 <tr><td>1</td><td>Right code within 5 minutes</td><td>Signed in</td><td><span class="ch ok" style="margin:0">Unit</span></td></tr>
 <tr><td>2</td><td>Code after 5 minutes</td><td>"Code expired"</td><td><span class="ch bl" style="margin:0">Integration</span></td></tr>
 <tr><td>3</td><td>Paste the code on a phone</td><td>All six boxes fill</td><td><span class="ch wn" style="margin:0">By hand</span></td></tr></table>
+<div class="s c" style="margin-top:10px"><b><i class="ti ti-search" aria-hidden="true"></i>Not checked</b>The plan is written <span class="u">without seeing the code</span>. Texts that arrive late are not covered.</div>
 </div>
 ```

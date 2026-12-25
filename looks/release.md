@@ -4,7 +4,7 @@
 
 - **PR1. The summary:** chips (tests, migrations, app change or not, lines and files); What it does (green); Why
   (amber); the files (`.fl`: path in mono, new / changed chip, +added in green, −removed in red), the main ones only;
-  "Look closely at" (blue): where a reviewer should spend their time; Not checked (red).
+  "Look closely at" (blue): where a reviewer should spend their time; Not checked (amber).
 - **PR2. Ready to merge?:** the verdict as a big word (green "Ready", amber "Not yet · n left", red "No"); rows Done
   (green), Waiting (red, with whose it is on the right), After merge (amber: what does and does not happen).
 - **RN1. For the people who use it:** chips (platforms, how it arrives); New (green, `ti-sparkles`), Better (blue,
@@ -38,7 +38,7 @@ Names and figures are made up. Copy the classes, change the words.
 <div class="fl"><code>server/src/links/redirect.ts</code><span class="ch ok" style="margin:0">new</span><span class="a">+140</span></div>
 <div class="fl" style="border:0"><code>admin/src/links.ts</code><span class="ch wn" style="margin:0">changed</span><span class="a">+96</span><span class="m">−12</span></div>
 <div class="s d"><b><i class="ti ti-help-circle" aria-hidden="true"></i>Look closely at</b><ul><li>The allowed-targets check in <code>redirect.ts</code></li></ul></div>
-<div class="s p"><b><i class="ti ti-alert-triangle" aria-hidden="true"></i>Not checked</b>Clicks from a real phone.</div>
+<div class="s c"><b><i class="ti ti-search" aria-hidden="true"></i>Not checked</b>Clicks from a real phone.</div>
 </div>
 
 <!-- PR2. Ready to merge? -->
