@@ -29,26 +29,12 @@ copied also goes under the card as a plain markdown code block (that one has the
 - **J. A command and what it printed:** the code box header is the command with its exit code and time; only the lines
   that matter, the key one highlighted with a note, "… 38 more lines" for the rest; Means (amber).
 
-## CSS to add after the core CSS
+## Styles
 
-```css
-.code{background:var(--surface-1);border:0.5px solid var(--border);border-radius:var(--radius);font-family:var(--font-mono);font-size:12.5px;line-height:1.7;overflow:auto;margin:8px 0}
-.fh{display:flex;justify-content:space-between;gap:8px;padding:6px 10px;border-bottom:0.5px solid var(--border);font-size:12px;color:var(--text-secondary)}
-.fh b{font-weight:500;color:var(--text-primary);text-decoration:underline;text-underline-offset:3px}
-.ln{display:flex;white-space:pre}
-.ln i{flex:none;width:34px;text-align:right;padding-right:10px;color:var(--text-secondary);font-style:normal;user-select:none}
-.ln em{flex:none;width:14px;font-style:normal}
-.rm{background:var(--bg-danger)}
-.rm em{color:var(--text-danger)}
-.ad{background:var(--bg-success)}
-.ad em{color:var(--text-success)}
-.fl{display:flex;gap:10px;align-items:baseline;padding:6px 0;border-bottom:0.5px solid var(--border);font-size:13.5px}
-.fl code{font-family:var(--font-mono);font-size:12.5px;flex:none}
-.fl .pm{flex:none;font-family:var(--font-mono);font-size:12px;margin-left:auto}
-.hl{background:var(--bg-warning)}
-.nt{flex:none;margin-left:14px;font-family:var(--font-sans);font-size:12px;color:var(--text-accent)}
-td code,.m{font-family:var(--font-mono);font-size:12.5px}
-.vb{display:inline-block;font-family:var(--font-mono);font-size:12px;font-weight:500;padding:2px 8px;border-radius:4px;margin-right:8px}
+Add this line after the `card.css` line. Every class in the samples is in it; write no CSS for them.
+
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/techytalk/simple-output-format@look-1/web/code.css">
 ```
 
 ## Samples

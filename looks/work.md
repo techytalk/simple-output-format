@@ -31,23 +31,12 @@
 - **OP3. Who is on, and where the gaps are:** a table of shifts by days, each cell the person's name on green or a
   dash on red; Gaps (red).
 
-## CSS to add after the core CSS
+## Styles
 
-```css
-td code,.m{font-family:var(--font-mono);font-size:12.5px}
-.q{border-left:2px solid var(--border);padding-left:9px;color:var(--text-secondary);font-style:italic;margin:3px 0}
-td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
-.hm td.n,.hm th.n{text-align:center}
-.hm td.n span{display:inline-block;min-width:34px;border-radius:4px;padding:2px 5px;font-size:12px}
-.row .r{margin-left:auto;flex:none;font-size:12.5px;color:var(--text-secondary)}
-.msg{background:var(--surface-1);border:0.5px solid var(--border);border-radius:var(--radius);padding:10px 13px;font-size:14px;line-height:1.7}
-th.x{color:var(--text-warning)}
-.tl{position:relative;padding-left:18px;border-left:1.5px solid var(--border);margin-left:6px}
-.tl div{position:relative;font-size:14px;line-height:1.6;padding:4px 0}
-.tl div:before{content:"";position:absolute;left:-23px;top:11px;width:8px;height:8px;border-radius:4px;background:var(--text-secondary)}
-.tl div.x:before{background:var(--text-danger)}
-.tl div.y:before{background:var(--text-success)}
-.tl small{color:var(--text-secondary);font-variant-numeric:tabular-nums;margin-right:8px}
+Add this line after the `card.css` line. Every class in the samples is in it; write no CSS for them.
+
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/techytalk/simple-output-format@look-1/web/work.css">
 ```
 
 ## Samples

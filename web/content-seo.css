@@ -1,0 +1,23 @@
+td code,.m{font-family:var(--font-mono);font-size:12.5px}
+.txt{background:var(--surface-1);border:0.5px solid var(--border);border-radius:var(--radius);padding:10px 13px;font-size:14px;line-height:1.9}
+del{background:var(--bg-danger);color:var(--text-danger);text-decoration:line-through;padding:0 2px;border-radius:3px}
+ins{background:var(--bg-success);color:var(--text-success);text-decoration:none;padding:0 2px;border-radius:3px}
+.q{border-left:2px solid var(--border);padding-left:9px;color:var(--text-secondary);font-style:italic;margin:3px 0}
+.row .r{margin-left:auto;flex:none;font-size:12.5px;color:var(--text-secondary)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.up{color:var(--text-success);font-weight:500}
+.dn{color:var(--text-danger);font-weight:500}
+.sc{width:64px;height:64px;border-radius:32px;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:500;border:4px solid var(--text-warning);color:var(--text-warning);flex:none}
+.serp{background:var(--surface-1);border:0.5px solid var(--border);border-radius:var(--radius);padding:10px 13px}
+.serp .url{font-size:12px;color:var(--text-secondary)}
+.serp .tt{font-size:16px;color:var(--text-accent);margin:2px 0}
+.serp .de{font-size:13px;line-height:1.6;color:var(--text-secondary)}
+.cut{background:var(--bg-danger);color:var(--text-danger);border-radius:3px;padding:0 2px}
+.vr{height:8px;border-radius:4px;display:inline-block;vertical-align:middle}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;font-size:11.5px}
+.cal .h{color:var(--text-secondary);text-align:center}
+.cal .dy{background:var(--surface-1);border:0.5px solid var(--border);border-radius:6px;min-height:58px;padding:4px 5px}
+.cal .dy small{display:block;color:var(--text-secondary)}
+.tag{display:block;border-radius:4px;padding:1px 5px;margin-top:3px;font-size:11px}
+.fn{display:flex;align-items:center;gap:10px;margin:4px 0;font-size:13px}
+.fn .w{flex:none;min-width:max-content;height:26px;border-radius:5px;background:var(--bg-accent);display:flex;align-items:center;padding:0 9px;color:var(--text-accent);font-weight:500;white-space:nowrap}

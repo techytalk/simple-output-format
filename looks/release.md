@@ -12,17 +12,12 @@
 - **RN2. For the team:** a table: Version and builds, From (commit, PRs), Server (API version, migrations), To go
   back; "Known, shipped anyway" (red); "Checked after release" (green).
 
-## CSS to add after the core CSS
+## Styles
 
-```css
-.fl{display:flex;gap:10px;align-items:center;padding:6px 0;border-bottom:0.5px solid var(--border);font-size:13px}
-.fl code{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-td code,.m{font-family:var(--font-mono);font-size:12.5px}
-th.a{color:var(--text-success)}
-.fl .a{color:var(--text-success);font-variant-numeric:tabular-nums}
-.fl .m{color:var(--text-danger);font-variant-numeric:tabular-nums}
-.row .r{margin-left:auto;flex:none;font-size:12.5px;color:var(--text-secondary)}
-.rn{font-size:14px;line-height:1.8;margin:2px 0;padding-left:20px}
+Add this line after the `card.css` line. Every class in the samples is in it; write no CSS for them.
+
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/techytalk/simple-output-format@look-1/web/release.css">
 ```
 
 ## Samples

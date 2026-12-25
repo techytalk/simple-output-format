@@ -26,28 +26,12 @@ A dashboard with real charts is in `dashboards.md`.
 - **F3. What happens if:** three boxes side by side: Bad (red), Likely (amber), Good (green), each a big number and a
   small line with what it assumes.
 
-## CSS to add after the core CSS
+## Styles
 
-```css
-td code,.m{font-family:var(--font-mono);font-size:12.5px}
-.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.col{background:var(--surface-1);border:0.5px solid var(--border);border-radius:var(--radius);padding:8px 10px}
-.col>b{display:block;font-size:12px;font-weight:500;margin-bottom:6px}
-.it{font-size:13px;padding:5px 8px;border-radius:6px;background:var(--surface-2);border:0.5px solid var(--border);margin:5px 0}
-.it small{display:block;color:var(--text-secondary);font-size:11.5px}
-.vr{height:8px;border-radius:4px;display:inline-block;vertical-align:middle}
-th.b{color:var(--text-accent)}
-.gt{display:grid;grid-template-columns:130px repeat(6,1fr);gap:3px;font-size:12px;align-items:center}
-.gt .h{color:var(--text-secondary);text-align:center}
-.gt .b{height:16px;border-radius:4px}
-.fn{display:flex;align-items:center;gap:10px;margin:4px 0;font-size:13px}
-.fn .w{flex:none;min-width:max-content;height:26px;border-radius:5px;background:var(--bg-accent);display:flex;align-items:center;padding:0 9px;color:var(--text-accent);font-weight:500;white-space:nowrap}
-td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
-.wf{display:flex;align-items:flex-end;gap:8px;height:120px;margin:8px 0 4px}
-.wf div{flex:1;text-align:center;font-size:11.5px;color:var(--text-secondary);display:flex;flex-direction:column;justify-content:flex-end;height:100%}
-.wf i{display:block;border-radius:4px 4px 0 0;margin-bottom:3px}
-.wf b{font-weight:500;font-size:12.5px;color:var(--text-primary)}
-@media(max-width:560px){.g3{grid-template-columns:1fr}}
+Add this line after the `card.css` line. Every class in the samples is in it; write no CSS for them.
+
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/techytalk/simple-output-format@look-1/web/business.css">
 ```
 
 ## Samples

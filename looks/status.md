@@ -2,12 +2,12 @@
 
 The base looks: most answers about work use one of these. The rules for each kind are in `SKILL.md`.
 
-## CSS to add after the core CSS
+## Styles
 
-```css
-.ids{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}
-.ids div{background:var(--surface-1);border:0.5px solid var(--border);border-radius:var(--radius);padding:7px 10px;font-size:12px;color:var(--text-secondary)}
-.ids div span{display:block;margin-top:2px;color:var(--text-primary)}
+Add this line after the `card.css` line. Every class in the samples is in it; write no CSS for them.
+
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/techytalk/simple-output-format@look-1/web/status.css">
 ```
 
 ## Samples

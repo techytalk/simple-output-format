@@ -1,11 +1,6 @@
-<style>
-#sp{position:absolute;display:none;z-index:9;background:var(--surface-popover,var(--surface-2));border:0.5px solid var(--border-strong);border-radius:var(--radius);padding:2px;gap:0;user-select:none;-webkit-user-select:none}
-#sp button{display:grid;place-items:center;width:30px;height:28px;min-width:0;margin:0;padding:0;border:0!important;box-shadow:none!important;background:transparent;border-radius:6px;color:var(--text-secondary);font-size:17px}
-#sp button:hover,#sp button:focus-visible{background:var(--fill-ghost-hover);color:var(--text-primary)}
-</style>
-<div id="sp" role="toolbar" aria-label="Selected text"><button id="sp-r" title="Reply" aria-label="Reply"><i class="ti ti-arrow-back-up" aria-hidden="true"></i></button><button id="sp-c" title="Copy" aria-label="Copy"><i class="ti ti-copy" aria-hidden="true"></i></button></div>
-<script>
 (function(){
+if(document.getElementById('sp'))return;
+document.body.insertAdjacentHTML('beforeend',"<div id=\"sp\" role=\"toolbar\" aria-label=\"Selected text\"><button id=\"sp-r\" title=\"Reply\" aria-label=\"Reply\"><i class=\"ti ti-arrow-back-up\" aria-hidden=\"true\"></i></button><button id=\"sp-c\" title=\"Copy\" aria-label=\"Copy\"><i class=\"ti ti-copy\" aria-hidden=\"true\"></i></button></div>");
 var p=document.getElementById('sp'),r=document.getElementById('sp-r'),c=document.getElementById('sp-c'),l=c.firstChild,t='',w;
 function ic(n,x){l.className='ti ti-'+n;c.title=x;c.setAttribute('aria-label',x)}
 function hide(){p.style.display='none'}
@@ -27,4 +22,3 @@ c.onclick=function(){var s=getSelection(),g=s.rangeCount?s.getRangeAt(0).cloneRa
 function back(){var k=old();if(g){s.removeAllRanges();s.addRange(g)}setTimeout(function(){done(k)},0)}
 if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){done(true)},back);else back()};
 })();
-</script>
