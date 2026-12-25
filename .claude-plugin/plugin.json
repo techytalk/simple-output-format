@@ -1,0 +1,12 @@
+{
+  "name": "simple-output-format",
+  "displayName": "Simple Output Format",
+  "version": "1.0.0",
+  "description": "Turns Claude's long answers into clear cards, with a reply button for every decision.",
+  "author": { "name": "Rajshekar Reddy B", "url": "https://github.com/techytalk" },
+  "homepage": "https://github.com/techytalk/simple-output-format",
+  "repository": "https://github.com/techytalk/simple-output-format",
+  "license": "MIT",
+  "keywords": ["output-format", "cards", "readability", "decisions", "dashboard", "code-review", "status-report"],
+  "icon": "./.claude-plugin/icon.png"
+}
