@@ -1,0 +1,12 @@
+{
+  "name": "techytalk",
+  "description": "Claude skills by TechyTalk",
+  "owner": { "name": "Rajshekar Reddy B", "url": "https://github.com/techytalk" },
+  "plugins": [
+    {
+      "name": "simple-output-format",
+      "source": "./",
+      "description": "Turns Claude's long answers into clear cards, with a reply button for every decision."
+    }
+  ]
+}

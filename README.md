@@ -1,56 +1,87 @@
 # simple-output-format
 
-A skill for Claude (Claude Code and the Claude desktop app) that turns long answers into clear cards instead of walls
-of text: a status row on top, one card per topic, coloured sections (problem, cause, fix, decide) and a reply button
-for every decision.
+**Turns Claude's walls of text into cards you can decide from.**
 
-It holds 105 looks, picked by the shape of the answer:
+![The same answer as plain text on the left and as cards with reply buttons on the right](images/before-after.png)
 
-| Area | Looks |
-|---|---|
-| Everyday answers | built not live, now live, blocked, yes / no with reasons, looked-up data, still running, results, a change side by side |
-| Code | a diff, files changed, a bug with its error, review findings, test results, code explained, a new file, an API endpoint, a database change, a command and its output |
-| Testing | every level in one view, an end-to-end failure, coverage, load, security scan, a test plan |
-| Learning | one idea explained, a learning path, a quiz, five kinds of comparison |
-| Engineering | system design, a pull request summary, release notes, performance, tables and links, a slow query, the path of a request |
-| Research and design | evidence with sources, numbers with how each was got, a screen review with pins, a user flow, colours and a component |
-| Product, marketing, finance, writing, SEO | roadmap, priorities, project status, campaign funnel, plan against actual, an edit with changes, rankings, a page audit and more |
-| Dashboards and diagrams | real charts (Chart.js) with colour rules; a decision, a flow, an architecture |
-| Other work | teaching, legal, HR, support, operations, health, real estate, travel, personal life |
+"Be concise" makes an answer shorter. This skill makes it easier to act on: status on top, one card per topic, and a
+button under every decision, so you reply with a click instead of typing.
 
-## The rule it follows
-
-Judge by the answer, not the question: more than 3 sentences, or any list or table, goes out as cards. Up to 3
-sentences, or something to copy or run, stays plain text.
+> **Check first:** the cards are drawn by Claude's `show_widget` tool, which the Claude desktop app has. Without it, for
+> example in a plain terminal, you get one HTML page for bigger answers and short, clearly headed text for the rest.
 
 ## Install
+
+As a plugin, in your shell:
+
+```bash
+claude plugin marketplace add techytalk/simple-output-format
+claude plugin install simple-output-format@techytalk
+```
+
+Or as a plain skill:
 
 ```bash
 git clone https://github.com/techytalk/simple-output-format ~/.claude/skills/simple-output-format
 ```
 
-Then add this to your `~/.claude/CLAUDE.md` so Claude uses it in every conversation:
+Then ask Claude something with a long answer, such as "review this file" or "compare these two options as cards".
+
+**To get cards every time**, add this to `~/.claude/CLAUDE.md`. Without it, Claude decides when to load the skill.
 
 ```markdown
 ## Answer format
 An answer of more than 3 sentences, or with any list or table, goes out as cards (the show_widget tool).
+So does every verdict, status, review or comparison, however short.
 Load the `simple-output-format` skill before the first card of a conversation. Never build a card from memory.
 ```
 
-## What it needs
+## What it looks like
 
-The cards are drawn with Claude's `show_widget` tool (the visualize tools in the Claude desktop app). Without that
-tool the skill's rules still help, but the cards cannot be shown.
+| A code review | A bug, its cause and its fix |
+|---|---|
+| ![Review card with must fix, should fix and small findings](images/code-review.png) | ![Bug card with the error, the failing line, the cause and the fix](images/bug.png) |
+
+A dashboard with real charts:
+
+![Dashboard with key numbers and three charts](images/dashboard.png)
+
+All names and figures in the samples are made up.
+
+## The rule it follows
+
+More than 3 sentences, or any list or table: cards. A verdict, status, review or comparison: cards, however short. Other answers of up to 3 sentences, or something to copy or run: plain text.
+
+## Looks for more than 90 kinds of answer
+
+| Area | Looks |
+|---|---|
+| Everyday answers | built not live, now live, blocked, yes / no with reasons, looked-up data, still running, results |
+| Code and testing | a diff, a bug, review findings, test results, an API endpoint, a database change, coverage, load, security |
+| Engineering | system design, a pull request summary, release notes, performance, a slow query |
+| Business | roadmap, project status, campaign funnel, plan against actual, rankings, a page audit |
+| Research, design, learning | evidence with sources, a screen review with pins, a user flow, a quiz, comparisons |
+| Dashboards and diagrams | charts (Chart.js), a decision, a flow, an architecture |
+| Other work and life | teaching, legal, HR, support, operations, health, real estate, travel, personal life |
+
+## What it checks before sending
+
+Every number, name and file must come from the conversation, a file or a tool result. Estimates are marked, what was not
+tested is said, and failures are never dropped to make a card fit. These are instructions to Claude, not a guarantee:
+check what matters.
+
+## Privacy
+
+The skill is instructions and sample HTML. It has no server and collects nothing. Dashboards load Chart.js from
+cdnjs.cloudflare.com, and the fallback page loads its icons from cdn.jsdelivr.net.
 
 ## Files
 
-- `SKILL.md`: when to use cards, the sections, and the description of every look.
-- `samples.html`: the CSS and sample HTML for every look.
-- `dashboard.html`: a working dashboard with charts.
-- `diagrams.html`: sample diagrams (a decision, a flow, an architecture).
-- `select-popup.html`: the Reply and Copy icons shown when you select words in a card; every card ends with it.
-
-All names and figures in the samples are made up.
+- `SKILL.md`: when to use cards, the checks, the core CSS, and which topic file to read.
+- `looks/`: one file per topic with its looks, CSS and samples. Claude reads only the one it needs.
+- `dashboard.html`, `diagrams.html`: a working dashboard and sample diagrams.
+- `select-popup.html`: the Reply and Copy icons shown when you select words in a card.
+- `fallback.html`: the page used when `show_widget` is not there.
 
 ## Licence
 
