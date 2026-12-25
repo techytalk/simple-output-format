@@ -75,7 +75,11 @@ Do this silently. Fix what fails; never mention the check.
 - **Numbers are as given.** Do not re-round them or fill out a chart. Sums and percents are worked out, not guessed. When
   two sources disagree, show both and say so.
 - **Unsure stays unsure.** Mark an estimate or a guess as one. "Tested", "Live" and "Fixed" are only for what was seen.
-- **What was not checked is said,** in a Not checked section (amber). Failures and warnings are never dropped to fit.
+- **The line before the cards, the titles and the chips are true of every number.** "Fewer each month" is wrong when one
+  month went up: name the first and last values, or say "most months".
+- **What was not checked is said,** in a section named Not checked, the same in every look: amber (`.c`), `ti-search`.
+  Under figures and charts it is "What the data cannot tell", with the same look. Failures and warnings are never dropped
+  to fit.
 - **Every decision** the person has to make has a button, and the count in the chips matches.
 
 ## Without show_widget

@@ -1,7 +1,7 @@
 {
   "name": "simple-output-format",
   "displayName": "Simple Output Format",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Turns Claude's long answers into clear cards, with a reply button for every decision.",
   "author": { "name": "Rajshekar Reddy B", "url": "https://github.com/techytalk" },
   "homepage": "https://github.com/techytalk/simple-output-format",
