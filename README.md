@@ -32,7 +32,7 @@ Then ask Claude something with a long answer, such as "review this file" or "com
 ```markdown
 ## Answer format
 An answer of more than 3 sentences, or with any list or table, goes out as cards (the show_widget tool).
-So does every verdict, status, review or comparison, however short.
+So does every verdict, status, review, comparison, bug with its fix or test results, however short.
 Load the `simple-output-format` skill before the first card of a conversation. Never build a card from memory.
 ```
 
@@ -50,7 +50,7 @@ All names and figures in the samples are made up.
 
 ## The rule it follows
 
-More than 3 sentences, or any list or table: cards. A verdict, status, review or comparison: cards, however short. Other answers of up to 3 sentences, or something to copy or run: plain text.
+More than 3 sentences, or any list or table: cards. A verdict, status, review, comparison, bug with its fix or test results: cards, however short. Other answers of up to 3 sentences, or something to copy or run: plain text.
 
 ## Looks for more than 90 kinds of answer
 
