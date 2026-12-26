@@ -16,27 +16,12 @@
 - **U3. Colours, type and a component:** colour swatches with name and hex in mono; the component drawn in its real
   colours in each state; one row per check with a Pass / Fail chip (contrast, size).
 
-## CSS to add after the core CSS
+## Styles
 
-```css
-.row .r{margin-left:auto;flex:none;font-size:12.5px;color:var(--text-secondary)}
-td code,.m{font-family:var(--font-mono);font-size:12.5px}
-.src{font-size:11px;vertical-align:super;color:var(--text-accent);font-weight:500}
-th.a{color:var(--text-success)}
-.mock{position:relative;border:0.5px solid var(--border);border-radius:10px;background:var(--surface-1);padding:12px;max-width:300px}
-.mock .bar{height:10px;border-radius:5px;background:var(--border);margin:6px 0}
-.mock .btn{border-radius:6px;padding:7px;text-align:center;font-size:12.5px;margin-top:8px}
-.pin{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:9px;font-size:11px;font-weight:500;background:var(--text-danger);color:var(--surface-1)}
-.pin.a{background:var(--text-warning)}
-.mock .pin{position:absolute;right:-9px}
-.flow{display:flex;gap:6px;flex-wrap:wrap;align-items:stretch;font-size:13px}
-.bx{border:0.5px solid var(--border);border-radius:var(--radius);padding:8px 10px;background:var(--surface-1);min-width:92px}
-.bx small{display:block;color:var(--text-secondary);font-size:11.5px;margin-top:2px}
-.ar{align-self:center;color:var(--text-secondary);font-size:12px;text-align:center}
-.ar small{display:block;font-size:11px}
-.sw{display:flex;gap:8px;flex-wrap:wrap}
-.sw div{font-size:11.5px;color:var(--text-secondary);text-align:center}
-.sw i{display:block;width:54px;height:34px;border-radius:6px;margin-bottom:3px;border:0.5px solid var(--border)}
+Add this line after the `card.css` line. Every class in the samples is in it; write no CSS for them.
+
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/techytalk/simple-output-format@look-1/web/research-design.css">
 ```
 
 ## Samples

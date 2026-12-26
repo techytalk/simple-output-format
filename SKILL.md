@@ -5,7 +5,7 @@ description: "Turns long answers into clear cards (drawn with show_widget): stat
 
 # Simple output format
 
-Long answers go out as cards (the show_widget tool) instead of walls of text. This file has the rules, the core CSS and
+Long answers go out as cards (the show_widget tool) instead of walls of text. This file has the rules, the classes and
 the everyday looks. Sample HTML is in `looks/`, one file per topic.
 
 ## Before a card
@@ -13,7 +13,7 @@ the everyday looks. Sample HTML is in `looks/`, one file per topic.
 1. Pick the look by the shape of the answer, then find its topic below.
 2. Read that one topic file, unless you already read it in this conversation. Never build a card from memory.
 3. Read a second topic file only when the answer needs a look the first does not have. Never read them all.
-4. Put the core CSS first, then the topic's CSS, then the cards. Leave out rules for classes you do not use.
+4. Start with the `card.css` line, then the topic's line, then the cards, then the `card.js` line ("The styles" below).
 
 | The answer is about | Read |
 |---|---|
@@ -59,11 +59,8 @@ Plain text only for any other answer of up to 3 sentences (what a word means), o
 - A concise output style applies to the words inside the cards (a few words per line), never to whether cards are used.
 - A table only when the data really is tabular (numbers per day).
 - Start the widget with a `<h2 class="sr-only">` line saying what it shows.
-- **Reply / Copy on selected text:** every HTML widget ends with the whole of `select-popup.html`
-  (beside this file), pasted unchanged as the last thing. Selecting any words shows two plain icons, no borders inside:
-  Reply puts them in the message box as a quote with "→" on the very next line (no blank line), to type after; Copy copies them
-  as they are. Keep the "→": the app drops empty lines at the end, and refuses text with hidden characters or
-  more than 3 line breaks in a row. A raw `<svg>` drawing cannot carry it.
+- **Reply / Copy on selected text:** every HTML widget ends with the `card.js` line. Selecting any words then shows two
+  icons: Reply puts them in the message box as a quote, Copy copies them. A raw `<svg>` drawing cannot carry it.
 
 ## Check before sending
 
@@ -87,8 +84,8 @@ Do this silently. Fix what fails; never mention the check.
 Never say that cards were shown when they were not. Pick the first that fits:
 
 1. **One HTML page**, when the person asked for something visual, or the answer needs a chart, a drawing or 3 or more
-   cards, and you can write a file or publish a page. Copy `fallback.html` (beside this file) and put the CSS and cards
-   where it says. It has the colours, dark mode and icons, and its buttons copy the reply to paste into the chat. Save it
+   cards, and you can write a file or publish a page. Copy `fallback.html` (beside this file) and put the topic's style
+   line and the cards where it says. It has the colours, dark mode and icons, and its buttons copy the reply to paste into the chat. Save it
    outside the person's project (a temporary folder) unless they say where. In the reply: the verdict in one line, where
    the page is, and any decision.
 2. **Short text**, for everything else: the verdict first, then the same section names in bold (Problem, Cause, Fix, Not
@@ -122,44 +119,33 @@ Version 2 (only when the person asks): the same, but key words get a solid highl
 Tried and dropped, don't use: plain text with coloured dots, solid coloured sections with
 white text, coloured borders only, headings with whole lines highlighted and no cards.
 
-## Core CSS
+## The styles
 
-```css
-.cd{background:var(--surface-2);border:0.5px solid var(--border);border-radius:12px;padding:14px 16px;margin:0 0 12px;overflow-x:auto}
-.cd h3{margin:0 0 10px;font-size:16px;font-weight:500}
-.s{border-radius:var(--radius);padding:9px 13px;margin:7px 0;font-size:14px;line-height:1.8;color:var(--text-primary)}
-.s b{font-weight:500;display:flex;align-items:center;gap:6px;font-size:13px;margin-bottom:2px}
-.s b i{font-size:16px}
-.s ol,.s ul{margin:2px 0;padding-left:20px}
-.p{background:var(--bg-danger)}
-.p b,.p .u{color:var(--text-danger)}
-.c{background:var(--bg-warning)}
-.c b,.c .u{color:var(--text-warning)}
-.f{background:var(--bg-success)}
-.f b,.f .u{color:var(--text-success)}
-.d{background:var(--bg-accent)}
-.d b,.d .u{color:var(--text-accent)}
-.u{font-weight:500;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px}
-.id{font-family:var(--font-mono);font-size:13px;text-decoration:underline;text-underline-offset:3px}
-.ch{display:inline-block;font-size:12px;padding:3px 10px;border-radius:var(--radius);margin:0 6px 6px 0}
-.ok{background:var(--bg-success);color:var(--text-success)}
-.wn{background:var(--bg-warning);color:var(--text-warning)}
-.bd{background:var(--bg-danger);color:var(--text-danger)}
-.bl{background:var(--bg-accent);color:var(--text-accent)}
-.bt{margin:6px 6px 0 0;font-size:13px}
-.g{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-@media(max-width:560px){.g{grid-template-columns:1fr}}
-.big{font-size:30px;font-weight:500;line-height:1.2}
-.sub{font-size:13px;color:var(--text-secondary)}
-.row{display:flex;gap:10px;align-items:baseline;padding:6px 0;border-bottom:0.5px solid var(--border);font-size:14px;line-height:1.6}
-.row .ch{margin:0;flex:none;min-width:44px;text-align:center}
-.bar{height:8px;border-radius:4px;background:var(--surface-1);overflow:hidden;margin:8px 0 4px}
-.bar i{display:block;height:100%;background:var(--text-success)}
-table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:8px}
-td,th{text-align:left;padding:6px 8px;border-bottom:0.5px solid var(--border)}
-th{font-weight:500;color:var(--text-secondary);font-size:12px}
-.nums{display:flex;gap:26px;flex-wrap:wrap;margin:2px 0 8px}
+The styles and the Reply / Copy icons are in files on the web. Point to them; never write their CSS or script out.
+
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/techytalk/simple-output-format@look-1/web/card.css">
+<!-- the topic's line, from its file in looks/ -->
+<h2 class="sr-only">…</h2>
+…the cards…
+<script src="https://cdn.jsdelivr.net/gh/techytalk/simple-output-format@look-1/web/card.js"></script>
 ```
+
+Copy the addresses exactly, `@look-1` included. No comments in the widget. Classes in `card.css`:
+
+| Class | What it is |
+|---|---|
+| `.cd` with an `h3` | a card and its title |
+| `.s` with `.p` `.c` `.f` `.d` | a section: red, amber, green, blue; its label is a `<b>` that starts with the icon |
+| `.u` · `.id` | the key words · an id, a file or a value in mono |
+| `.ch` with `.ok` `.wn` `.bd` `.bl` | a chip: green, amber, red, blue |
+| `.bt` | a reply button |
+| `.g` | two columns, one on a phone |
+| `.big` · `.sub` · `.nums` | a big number or verdict · its small label · a row of them |
+| `.row` | one line with a chip in front; `style="border:0"` on the last |
+| `.bar` with an `<i style="width:…">` | a progress bar |
+
+Tables need no class. A small `<style>` or `style="…"` is only for what no class covers.
 
 ## The kinds of answer
 

@@ -18,11 +18,12 @@
   chip (Unit, Integration, By hand); then Not checked (amber): what the plan leaves out or takes as given, such as code
   not seen.
 
-## CSS to add after the core CSS
+## Styles
 
-```css
-.row .r{margin-left:auto;flex:none;font-family:var(--font-mono);font-size:12.5px}
-td code,.m{font-family:var(--font-mono);font-size:12.5px}
+Add this line after the `card.css` line. Every class in the samples is in it; write no CSS for them.
+
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/techytalk/simple-output-format@look-1/web/testing.css">
 ```
 
 ## Samples

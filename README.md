@@ -73,14 +73,17 @@ check what matters.
 ## Privacy
 
 The skill is instructions and sample HTML. It has no server and collects nothing. Dashboards load Chart.js from
-cdnjs.cloudflare.com, and the fallback page loads its icons from cdn.jsdelivr.net.
+cdnjs.cloudflare.com, and every card loads its styles from cdn.jsdelivr.net (the fallback page its icons too). Nothing from your
+answer is sent there. With no internet a card is plain text; its reply buttons still work.
 
 ## Files
 
-- `SKILL.md`: when to use cards, the checks, the core CSS, and which topic file to read.
-- `looks/`: one file per topic with its looks, CSS and samples. Claude reads only the one it needs.
+- `SKILL.md`: when to use cards, the checks, the classes, and which topic file to read.
+- `looks/`: one file per topic with its looks and samples. Claude reads only the one it needs.
 - `dashboard.html`, `diagrams.html`: a working dashboard and sample diagrams.
-- `select-popup.html`: the Reply and Copy icons shown when you select words in a card.
+- `web/`: the styles, and the Reply and Copy icons shown when you select words. Cards load these from cdn.jsdelivr.net at the
+  tag `look-1`, so Claude does not write them out each time. After changing a file in `web/`, make a new tag (`look-2`) and
+  put it in every address.
 - `fallback.html`: the page used when `show_widget` is not there.
 
 ## Licence

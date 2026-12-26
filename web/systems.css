@@ -1,0 +1,28 @@
+td code,.m{font-family:var(--font-mono);font-size:12.5px}
+.flow{display:flex;gap:6px;flex-wrap:wrap;align-items:stretch;font-size:13px}
+.ar{align-self:center;color:var(--text-secondary);font-size:12px;text-align:center}
+.ar small{display:block;font-size:11px}
+.tb{border:0.5px solid var(--border);border-radius:var(--radius);background:var(--surface-1);font-size:12.5px;min-width:150px}
+.tb b{display:block;padding:5px 9px;border-bottom:0.5px solid var(--border);font-weight:500;font-size:13px}
+.tb div{padding:3px 9px;font-family:var(--font-mono);display:flex;justify-content:space-between;gap:10px}
+.tb div span{color:var(--text-secondary)}
+.pl div{display:flex;gap:10px;align-items:baseline;font-family:var(--font-mono);font-size:12.5px;padding:3px 8px;border-radius:4px}
+.pl span{margin-left:auto;font-family:var(--font-sans);font-size:12px}
+.bx{border:0.5px solid var(--border);border-radius:var(--radius);padding:8px 10px;background:var(--surface-1);min-width:92px}
+.bx small{display:block;color:var(--text-secondary);font-size:11.5px;margin-top:2px}
+.w{color:var(--text-success);font-weight:500;text-decoration:underline;text-underline-offset:3px}
+.row .r{margin-left:auto;flex:none;font-size:12.5px;color:var(--text-secondary)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.wf{display:grid;grid-template-columns:150px 1fr 62px;gap:10px;align-items:center;padding:5px 0;font-size:13px}
+.wf .t{position:relative;height:14px;background:var(--bg-neutral);border-radius:3px}
+.wf .t i{position:absolute;top:0;height:14px;border-radius:3px}
+.wf .n{text-align:right;font-variant-numeric:tabular-nums;color:var(--text-secondary)}
+table.cmp td:first-child{color:var(--text-secondary);font-size:12.5px;width:24%}
+table.cmp th{font-size:13px}
+.cmp{display:grid;grid-template-columns:150px 1fr 70px;gap:10px;align-items:center;padding:4px 0;font-size:13px}
+.cmp .t{height:12px;border-radius:3px}
+.sb{display:flex;height:22px;border-radius:5px;overflow:hidden;gap:2px;margin:6px 0}
+.sb i{display:block;height:100%}
+.lg{display:flex;flex-wrap:wrap;gap:14px;margin:8px 0;font-size:12px;color:var(--text-secondary)}
+.lg span{display:flex;align-items:center;gap:5px}
+.lg i{width:10px;height:10px;border-radius:2px;display:inline-block}

@@ -1,0 +1,8 @@
+.fl{display:flex;gap:10px;align-items:center;padding:6px 0;border-bottom:0.5px solid var(--border);font-size:13px}
+.fl code{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+td code,.m{font-family:var(--font-mono);font-size:12.5px}
+th.a{color:var(--text-success)}
+.fl .a{color:var(--text-success);font-variant-numeric:tabular-nums}
+.fl .m{color:var(--text-danger);font-variant-numeric:tabular-nums}
+.row .r{margin-left:auto;flex:none;font-size:12.5px;color:var(--text-secondary)}
+.rn{font-size:14px;line-height:1.8;margin:2px 0;padding-left:20px}
