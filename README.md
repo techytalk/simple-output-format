@@ -36,6 +36,21 @@ So does every verdict, status, review, comparison, bug with its fix or test resu
 Load the `simple-output-format` skill before the first card of a conversation. Never build a card from memory.
 ```
 
+## Which models it works with
+
+The model you chat with writes the answer and draws the card. There is no separate model for the cards.
+
+| Model | Cards drawn | Three answers, plain → cards |
+|---|---|---|
+| Haiku 5.5 | 3 of 3 with the rule above, 2 of 3 without | under $0.01 → $0.01 |
+| Sonnet 5.6 | 6 of 6 | $0.05 → $0.16 |
+| Opus 5.6 | 3 of 3 | $0.10 → $0.24 |
+| Fable 5.2 | 6 of 6 | $0.19 → $0.65 |
+
+**On Haiku, add the rule above to `CLAUDE.md`.** Even then it can repeat the answer under the card, so check what matters.
+
+Measured with version 1.0.3 in December 2026: the same three questions, one run each, at API prices. Take the costs as rough.
+
 ## What it looks like
 
 | A code review | A bug, its cause and its fix |
